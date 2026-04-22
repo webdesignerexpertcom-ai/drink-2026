@@ -1,30 +1,30 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends HTMLMotionProps<"button"> {
   variant?: "primary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
 }
 
-export default function Button({
+const Button = ({
   children,
-  className,
   variant = "primary",
   size = "md",
+  className,
   ...props
-}: ButtonProps) {
+}: ButtonProps) => {
   const variants = {
-    primary: "bg-secondary text-white hover:bg-opacity-90",
-    outline: "border-2 border-accent text-accent hover:bg-accent hover:text-white",
-    ghost: "bg-transparent text-brand-text hover:bg-black/5",
+    primary: "bg-accent text-white hover:bg-secondary",
+    outline: "border-2 border-black text-black hover:bg-black hover:text-white",
+    ghost: "bg-transparent text-black hover:bg-black/5",
   };
 
   const sizes = {
     sm: "px-4 py-2 text-sm",
-    md: "px-8 py-4 text-base font-bold",
-    lg: "px-10 py-5 text-lg font-black",
+    md: "px-8 py-4 text-lg",
+    lg: "px-12 py-6 text-2xl font-black tracking-tighter",
   };
 
   return (
@@ -32,7 +32,7 @@ export default function Button({
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       className={cn(
-        "rounded-[8px] transition-colors duration-200 magnetic-btn",
+        "rounded-full font-bold transition-all duration-300 uppercase tracking-widest cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
         variants[variant],
         sizes[size],
         className
@@ -42,4 +42,6 @@ export default function Button({
       {children}
     </motion.button>
   );
-}
+};
+
+export default Button;
