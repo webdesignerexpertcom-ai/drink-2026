@@ -33,9 +33,10 @@ export default function CheckoutPage() {
 *Pin Code:* ${formData.pinCode}%0A
 *Map Link:* ${formData.mapLink}%0A
 ---------------------------%0A
+*Order via:* https://sirik-beverages.vercel.app%0A
 Please confirm my order!`;
 
-    const whatsappUrl = `https://wa.me/91XXXXXXXXXX?text=${message}`;
+    const whatsappUrl = `https://wa.me/919492456488?text=${message}`;
     
     window.open(whatsappUrl, "_blank");
     setIsSubmitting(false);
@@ -140,6 +141,9 @@ Please confirm my order!`;
                 </Button>
                 <p className="text-center text-sm font-bold text-brand-text/40 mt-4 uppercase tracking-widest">
                   No payment needed now. Pay on delivery.
+                </p>
+                <p className="text-center text-[10px] font-bold text-brand-text/20 mt-2 uppercase tracking-[0.2em]">
+                  Connecting to +91 94924 56488
                 </p>
               </div>
             </div>

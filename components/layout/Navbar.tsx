@@ -49,12 +49,12 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center space-x-6">
-          <button className="relative group">
-            <ShoppingCart className="w-6 h-6 text-brand-text group-hover:text-accent transition-colors" />
-            <span className="absolute -top-2 -right-2 bg-accent text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
-              0
+          <Link href="/checkout" className="relative p-2 hover:bg-black/5 rounded-full transition-colors">
+            <ShoppingCart className="text-brand-text" size={24} />
+            <span className="absolute top-0 right-0 w-4 h-4 bg-accent text-white text-[10px] font-black rounded-full flex items-center justify-center">
+              1
             </span>
-          </button>
+          </Link>
           
           <button 
             className="md:hidden"

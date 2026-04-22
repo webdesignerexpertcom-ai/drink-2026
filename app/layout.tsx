@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display_SC, Inter } from "next/font/google";
 import "./globals.css";
+import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
 const playfair = Playfair_Display_SC({
   subsets: ["latin"],
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} ${playfair.variable} antialiased`}>
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );
